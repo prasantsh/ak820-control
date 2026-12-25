@@ -1,0 +1,11 @@
+# AJAZZ AK820 / AK820 MAX: give the logged-in desktop user access to the keyboard's HID interfaces.
+# Must sort before 73-seat-late.rules so the "uaccess" tag is applied.
+KERNEL=="hidraw*", ATTRS{idVendor}=="1a2c", ATTRS{idProduct}=="a036", TAG+="uaccess"
+# 2.4 GHz wireless receiver (dongle)
+KERNEL=="hidraw*", ATTRS{idVendor}=="1a2c", ATTRS{idProduct}=="8fff", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="010c", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="fa09", TAG+="uaccess"
+# Bluetooth connection (same IDs, bus 0005)
+KERNEL=="hidraw*", KERNELS=="0005:1A2C:A036.*", TAG+="uaccess"
+# Key-press input for the animated (reactive) effects in AK820 Control
+KERNEL=="event*", SUBSYSTEM=="input", KERNELS=="0003:1A2C:A036.*|0003:1A2C:8FFF.*|0005:1A2C:A036.*", TAG+="uaccess"

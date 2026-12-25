@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# PyInstaller
+build/
+dist/
+
+# Virtualenvs
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Local-only: launch strategy & portfolio draft (not for the public repo)
+docs/

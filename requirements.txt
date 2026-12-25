@@ -1,0 +1,14 @@
+# AK820 Control — runtime dependencies
+#
+# Linux
+#   The GUI needs PyGObject (GTK4 + libadwaita) and pycairo, best installed from your
+#   distro, e.g. on Debian/Ubuntu:
+#       sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-cairo
+#   Bluetooth lighting control additionally needs dbus-python (python3-dbus).
+#   The command-line tool (ak820ctl) on Linux needs nothing beyond the standard library.
+#
+# Windows / macOS
+#   The command-line tool uses the cross-platform HID backend below. cython-hidapi
+#   ships prebuilt wheels that bundle the native library, so a plain `pip install` works
+#   and PyInstaller can freeze it into a single executable.
+hidapi>=0.14 ; platform_system != "Linux"
